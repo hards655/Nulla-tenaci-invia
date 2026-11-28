@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" id="meta-theme-color" content="#DDD8C4" />
+  <meta name="theme-color" id="meta-theme-color" content="#E1DECB" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -40,8 +40,8 @@
       start_url: location.origin + location.pathname,
       scope: new URL('./', location.href).href,
       display: 'standalone',
-      background_color: '#DDD8C4',
-      theme_color: '#DDD8C4',
+      background_color: '#E1DECB',
+      theme_color: '#E1DECB',
       icons: [
         { src: iconUrl, sizes: '192x192', type: 'image/x-icon' },
         { src: iconUrl, sizes: '512x512', type: 'image/x-icon' }
@@ -118,12 +118,12 @@
 
     :root {
       --app-font: 'e-Ukraine', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --bg-khaki: #DDD8C4;
-      --bg-card-khaki: #D5D0BC;
+      --bg-khaki: #E1DECB;
+      --bg-card-khaki: #D8D4C0;
       --bg-dark: #1E1E1A;
-      --text-main: #181815;
+      --text-main: #000000;
       --text-muted: #5C594E;
-      --accent-orange: #F38A00;
+      --accent-orange: #FC890A;
       --ticker-brown: #876E45;
       --ticker-yellow: #F9E255;
       --alert-red: #C93B1B;
@@ -133,6 +133,18 @@
       --success-green: #4C8C4A;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+      --u: min(calc(100vw / 691), calc(100dvh / 1536));
+      --side-pad: clamp(18px, calc(42 * var(--u)), 42px);
+      --fs-title: clamp(26px, calc(52 * var(--u)), 52px);
+      --fs-body: clamp(15px, calc(30 * var(--u)), 30px);
+      --fs-nav: clamp(11px, calc(21 * var(--u)), 21px);
+    }
+
+    @media (min-width: 520px) {
+      :root {
+        --u: calc(412px / 691);
+      }
     }
 
     * {
@@ -145,26 +157,26 @@
 
     [contenteditable="true"] {
       user-select: text;
-      outline: 1.5px dashed #F38A00;
+      outline: 1.5px dashed #FC890A;
       border-radius: 4px;
-      background-color: rgba(243, 138, 0, 0.08);
+      background-color: rgba(252, 137, 10, 0.08);
     }
 
     body.layout-edit-mode [data-ui-id] {
-      outline: 1px dashed rgba(243, 138, 0, 0.65);
+      outline: 1px dashed rgba(252, 137, 10, 0.65);
       touch-action: none;
       cursor: grab;
     }
 
     body.layout-edit-mode [data-ui-id].layout-selected {
-      outline: 2px solid #F38A00 !important;
-      box-shadow: 0 0 0 3px rgba(243, 138, 0, 0.18);
+      outline: 2px solid #FC890A !important;
+      box-shadow: 0 0 0 3px rgba(252, 137, 10, 0.18);
       z-index: 60;
     }
 
     .component-inspector-box {
       position: fixed;
-      border: 2px solid #F38A00;
+      border: 2px solid #FC890A;
       border-radius: 8px;
       pointer-events: none;
       z-index: 250;
@@ -180,8 +192,8 @@
       position: absolute;
       left: 0;
       top: -24px;
-      background: #F38A00;
-      color: #181815;
+      background: #FC890A;
+      color: #000000;
       font-size: 10px;
       font-weight: 500;
       padding: 2px 7px;
@@ -213,7 +225,7 @@
     .resize-handle-top,
     .resize-handle-corner {
       position: absolute;
-      background: #F38A00;
+      background: #FC890A;
       border: 2px solid #FFFFFF;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
       pointer-events: auto;
@@ -266,8 +278,8 @@
       bottom: -11px;
       width: 22px;
       height: 22px;
-      background: #181815;
-      border-color: #F38A00;
+      background: #000000;
+      border-color: #FC890A;
       border-radius: 50%;
       cursor: nwse-resize;
       z-index: 266;
@@ -301,7 +313,7 @@
     .mini-slider-input {
       width: 84px;
       height: 16px;
-      accent-color: #F38A00;
+      accent-color: #FC890A;
       cursor: pointer;
       touch-action: none;
     }
@@ -319,6 +331,7 @@
       height: 100dvh;
       max-height: 100dvh;
       background-color: var(--bg-khaki);
+      color: var(--text-main);
       font-family: var(--app-font);
       font-weight: 400;
       overflow: hidden;
@@ -349,8 +362,11 @@
         align-items: center;
       }
       .app-shell {
+        width: 412px;
+        height: 915px;
         max-width: 412px;
         max-height: 915px;
+        aspect-ratio: 9 / 20;
         border-radius: 28px;
         box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
       }
@@ -368,12 +384,13 @@
 
     .screen {
       display: none;
-      flex: 1;
+      flex: 1 1 auto;
       min-height: 0;
       flex-direction: column;
       position: relative;
       overflow: hidden;
       background-color: var(--bg-khaki);
+      color: var(--text-main);
       padding-top: var(--safe-top);
       padding-bottom: 0;
       will-change: transform, opacity;
@@ -388,13 +405,13 @@
 
     #screen-pin {
       background-color: var(--bg-khaki);
-      padding: calc(var(--safe-top) + 18px) 24px calc(var(--safe-bottom) + 22px);
+      padding: calc(var(--safe-top) + calc(36 * var(--u))) var(--side-pad) calc(var(--safe-bottom) + calc(44 * var(--u)));
       justify-content: space-between;
     }
 
     #screen-full-info {
       background-color: var(--bg-khaki);
-      padding: var(--safe-top) 16px calc(var(--safe-bottom) + 12px);
+      padding: var(--safe-top) calc(32 * var(--u)) calc(var(--safe-bottom) + calc(24 * var(--u)));
       display: none;
       flex-direction: column;
     }
@@ -422,22 +439,23 @@
     }
 
     .pin-header {
-      font-size: 28px;
+      font-size: var(--fs-title);
       font-weight: 400;
       color: var(--text-main);
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
     .pin-dots {
       display: flex;
       justify-content: center;
-      gap: 24px;
-      margin: 12px 0;
+      gap: calc(44 * var(--u));
+      margin: calc(24 * var(--u)) 0;
     }
 
     .pin-dot {
-      width: 12px;
-      height: 12px;
+      width: calc(22 * var(--u));
+      height: calc(22 * var(--u));
       border-radius: 50%;
       background-color: #FFFFFF;
       transition: background-color 0.15s, transform 0.15s;
@@ -451,19 +469,19 @@
     .numpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px 20px;
+      gap: calc(30 * var(--u)) calc(36 * var(--u));
       justify-items: center;
       align-items: center;
-      padding: 0 8px;
+      padding: 0 calc(14 * var(--u));
     }
 
     .num-btn {
-      width: clamp(66px, 19vw, 78px);
-      height: clamp(66px, 19vw, 78px);
+      width: calc(134 * var(--u));
+      height: calc(134 * var(--u));
       border-radius: 50%;
       background-color: #FFFFFF;
       border: none;
-      font-size: 32px;
+      font-size: calc(58 * var(--u));
       font-weight: 400;
       color: var(--text-main);
       display: flex;
@@ -484,7 +502,7 @@
 
     .forgot-pin {
       text-align: center;
-      font-size: 14px;
+      font-size: calc(26 * var(--u));
       font-weight: 400;
       color: var(--text-main);
       cursor: pointer;
@@ -493,7 +511,7 @@
     .top-action-row {
       display: flex;
       justify-content: flex-end;
-      padding: 10px 22px 14px;
+      padding: calc(18 * var(--u)) var(--side-pad) calc(24 * var(--u));
       flex-shrink: 0;
       background-color: var(--bg-khaki);
     }
@@ -502,12 +520,12 @@
       background-color: #FFFFFF;
       border: none;
       border-radius: 999px;
-      padding: 9px 16px;
+      padding: calc(16 * var(--u)) calc(28 * var(--u));
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 13px;
+      gap: calc(14 * var(--u));
+      font-size: calc(25 * var(--u));
       font-weight: 400;
       color: var(--text-main);
       cursor: pointer;
@@ -520,7 +538,7 @@
 
     .card-wrapper {
       flex: 1;
-      padding: 0 22px 0;
+      padding: 0 var(--side-pad) calc(12 * var(--u));
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -530,19 +548,19 @@
     .loading-card {
       flex: 1;
       border: 1px solid #9D9885;
-      border-radius: 14px;
+      border-radius: calc(26 * var(--u));
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 0 24px;
+      padding: 0 calc(42 * var(--u));
       cursor: pointer;
     }
 
     .loading-card h2 {
-      margin-top: 22px;
-      font-size: 25px;
+      margin-top: calc(40 * var(--u));
+      font-size: calc(46 * var(--u));
       font-weight: 400;
       line-height: 1.22;
       color: var(--text-main);
@@ -550,8 +568,8 @@
     }
 
     .loading-card p {
-      margin-top: 14px;
-      font-size: 14px;
+      margin-top: calc(26 * var(--u));
+      font-size: calc(26 * var(--u));
       font-weight: 300;
       line-height: 1.38;
       color: var(--text-main);
@@ -591,7 +609,7 @@
       -webkit-backface-visibility: hidden;
       background-color: var(--bg-card-khaki);
       border: 1px solid var(--border-khaki);
-      border-radius: 14px;
+      border-radius: calc(26 * var(--u));
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -606,24 +624,24 @@
       transform: rotateY(180deg);
       justify-content: center;
       align-items: center;
-      padding: 24px 20px;
-      gap: 18px;
+      padding: calc(44 * var(--u)) calc(36 * var(--u));
+      gap: calc(32 * var(--u));
       text-align: center;
     }
 
     .qr-valid-title {
-      font-size: 16px;
+      font-size: var(--fs-body);
       font-weight: 400;
       color: var(--text-main);
       line-height: 1.3;
     }
 
     .qr-box {
-      width: 224px;
-      height: 224px;
+      width: calc(400 * var(--u));
+      height: calc(400 * var(--u));
       background: #FFFFFF;
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: calc(28 * var(--u));
+      padding: calc(24 * var(--u));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -644,28 +662,28 @@
 
     .qr-note-box {
       background-color: #CFC9B4;
-      border-radius: 12px;
-      padding: 12px 14px;
+      border-radius: calc(22 * var(--u));
+      padding: calc(22 * var(--u)) calc(26 * var(--u));
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: calc(18 * var(--u));
       text-align: left;
-      max-width: 310px;
-      font-size: 12px;
+      max-width: calc(540 * var(--u));
+      font-size: calc(22 * var(--u));
       font-weight: 300;
       line-height: 1.35;
       color: var(--text-main);
     }
 
     .qr-note-icon {
-      width: 22px;
-      height: 22px;
+      width: calc(40 * var(--u));
+      height: calc(40 * var(--u));
       border-radius: 50%;
       border: 1.4px solid var(--text-main);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
+      font-size: calc(22 * var(--u));
       font-weight: 400;
       flex-shrink: 0;
     }
@@ -674,8 +692,8 @@
       background-color: var(--alert-red);
       color: #FFFFFF;
       text-align: center;
-      padding: 8px 12px;
-      font-size: 11px;
+      padding: calc(15 * var(--u)) calc(22 * var(--u));
+      font-size: calc(20 * var(--u));
       font-weight: 400;
       line-height: 1.25;
       letter-spacing: 0.02em;
@@ -688,10 +706,10 @@
     }
 
     .id-top-section {
-      padding: 18px 20px 8px;
+      padding: calc(32 * var(--u)) calc(36 * var(--u)) calc(14 * var(--u));
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: calc(26 * var(--u));
     }
 
     .id-header-row {
@@ -701,22 +719,23 @@
     }
 
     .id-header-row h2 {
-      font-size: 28px;
+      font-size: var(--fs-title);
       font-weight: 400;
       color: var(--text-main);
       letter-spacing: -1px;
+      line-height: 1.1;
     }
 
     .id-main-info {
       display: flex;
-      gap: 15px;
+      gap: calc(28 * var(--u));
       align-items: flex-start;
     }
 
     .photo-box {
       width: 43%;
       aspect-ratio: 3 / 3.92;
-      border-radius: 10px;
+      border-radius: calc(18 * var(--u));
       background: #F4F5F7;
       overflow: hidden;
       flex-shrink: 0;
@@ -738,21 +757,21 @@
     .id-meta-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-top: 2px;
+      gap: calc(26 * var(--u));
+      padding-top: calc(4 * var(--u));
     }
 
     .meta-group span {
       display: block;
-      font-size: 13px;
+      font-size: calc(24 * var(--u));
       font-weight: 400;
       color: var(--text-muted);
-      margin-bottom: 3px;
+      margin-bottom: calc(6 * var(--u));
     }
 
     .meta-group strong {
       display: block;
-      font-size: 14px;
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.28;
       color: var(--text-main);
@@ -761,8 +780,8 @@
     .ticker-strip {
       background-color: var(--ticker-brown);
       color: #FFFFFF;
-      padding: 6px 0;
-      font-size: 12px;
+      padding: calc(11 * var(--u)) 0;
+      font-size: calc(22 * var(--u));
       font-weight: 400;
       white-space: nowrap;
       overflow: hidden;
@@ -777,7 +796,7 @@
 
     .ticker-strip.updating-mode {
       background-color: var(--ticker-yellow) !important;
-      color: #181815 !important;
+      color: #000000 !important;
       font-weight: 400;
     }
 
@@ -792,7 +811,7 @@
     }
 
     .id-bottom-section {
-      padding: 12px 20px 18px;
+      padding: calc(22 * var(--u)) calc(36 * var(--u)) calc(32 * var(--u));
       position: relative;
       display: flex;
       flex-direction: column;
@@ -801,27 +820,27 @@
     }
 
     .id-role-label {
-      font-size: 13px;
+      font-size: calc(25 * var(--u));
       font-weight: 400;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: calc(10 * var(--u));
     }
 
     .id-full-name {
-      font-size: 22px;
+      font-size: calc(42 * var(--u));
       font-weight: 400;
       line-height: 1.22;
       color: var(--text-main);
       letter-spacing: -0.02em;
-      padding-right: 56px;
+      padding-right: calc(100 * var(--u));
     }
 
     .fab-plus {
       position: absolute;
-      right: 18px;
-      bottom: 18px;
-      width: 48px;
-      height: 48px;
+      right: calc(32 * var(--u));
+      bottom: calc(32 * var(--u));
+      width: calc(88 * var(--u));
+      height: calc(88 * var(--u));
       border-radius: 50%;
       background-color: var(--accent-orange);
       border: none;
@@ -855,13 +874,13 @@
 
     .bottom-sheet {
       position: fixed;
-      left: 14px;
-      right: 14px;
-      bottom: calc(66px + var(--safe-bottom));
+      left: calc(26 * var(--u));
+      right: calc(26 * var(--u));
+      bottom: calc(calc(126 * var(--u)) + var(--safe-bottom));
       background-color: #FFFFFF;
-      border-radius: 22px;
-      padding: 10px 20px 14px;
-      transform: translateY(calc(100% + 90px));
+      border-radius: calc(38 * var(--u));
+      padding: calc(18 * var(--u)) calc(36 * var(--u)) calc(24 * var(--u));
+      transform: translateY(calc(100% + 120px));
       opacity: 0;
       pointer-events: none;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
@@ -880,16 +899,16 @@
         position: absolute;
         left: 14px;
         right: 14px;
-        bottom: 64px;
+        bottom: 68px;
       }
     }
 
     .sheet-handle {
-      width: 38px;
-      height: 4px;
-      background-color: #181815;
+      width: calc(68 * var(--u));
+      height: calc(7 * var(--u));
+      background-color: var(--text-main);
       border-radius: 2px;
-      margin: 0 auto 8px;
+      margin: 0 auto calc(14 * var(--u));
       cursor: pointer;
     }
 
@@ -902,9 +921,9 @@
     .sheet-item {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 9px 0;
-      font-size: 16px;
+      gap: calc(24 * var(--u));
+      padding: calc(16 * var(--u)) 0;
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.25;
       color: var(--text-main);
@@ -918,7 +937,7 @@
     }
 
     .full-info-handle-bar {
-      padding: 6px 0 10px;
+      padding: calc(12 * var(--u)) 0 calc(18 * var(--u));
       display: flex;
       justify-content: center;
       align-items: center;
@@ -927,16 +946,16 @@
     }
 
     .full-info-handle {
-      width: 38px;
-      height: 4px;
-      background-color: #181815;
+      width: calc(68 * var(--u));
+      height: calc(7 * var(--u));
+      background-color: var(--text-main);
       border-radius: 2px;
     }
 
     .full-info-scroll {
       flex: 1;
       overflow-y: auto;
-      padding-bottom: 16px;
+      padding-bottom: calc(28 * var(--u));
       scrollbar-width: none;
     }
 
@@ -946,35 +965,35 @@
 
     .info-card {
       background-color: #FFFFFF;
-      border-radius: 18px;
-      padding: 18px 18px;
-      margin-bottom: 10px;
+      border-radius: calc(32 * var(--u));
+      padding: calc(32 * var(--u));
+      margin-bottom: calc(18 * var(--u));
     }
 
     .info-card-name {
-      font-size: 22px;
+      font-size: calc(42 * var(--u));
       font-weight: 400;
       line-height: 1.2;
       color: var(--text-main);
       letter-spacing: -0.02em;
-      margin-bottom: 6px;
+      margin-bottom: calc(10 * var(--u));
     }
 
     .info-card-role {
-      font-size: 13px;
+      font-size: calc(24 * var(--u));
       font-weight: 400;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: calc(24 * var(--u));
     }
 
     .info-photo-row {
       display: flex;
-      gap: 14px;
+      gap: calc(24 * var(--u));
       align-items: flex-start;
     }
 
     .info-field-block {
-      margin-bottom: 14px;
+      margin-bottom: calc(24 * var(--u));
     }
 
     .info-field-block:last-child {
@@ -982,14 +1001,14 @@
     }
 
     .info-label {
-      font-size: 13px;
+      font-size: calc(24 * var(--u));
       font-weight: 400;
       color: var(--text-muted);
-      margin-bottom: 3px;
+      margin-bottom: calc(6 * var(--u));
     }
 
     .info-value {
-      font-size: 14px;
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.32;
       color: var(--text-main);
@@ -999,15 +1018,15 @@
     .info-divider {
       height: 1px;
       background-color: #ECEAE2;
-      margin: 14px 0;
+      margin: calc(24 * var(--u)) 0;
     }
 
     .info-kv-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: calc(22 * var(--u));
+      margin-bottom: calc(22 * var(--u));
     }
 
     .info-kv-row .info-label {
@@ -1020,26 +1039,26 @@
     }
 
     .info-paragraph {
-      font-size: 14px;
+      font-size: var(--fs-body);
       font-weight: 400;
       line-height: 1.35;
       color: var(--text-main);
-      margin: 12px 0 14px;
+      margin: calc(22 * var(--u)) 0 calc(24 * var(--u));
     }
 
     .verified-header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      font-size: 14px;
+      gap: calc(18 * var(--u));
+      font-size: var(--fs-body);
       font-weight: 400;
       color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: calc(24 * var(--u));
     }
 
     .green-check-badge {
-      width: 20px;
-      height: 20px;
+      width: calc(36 * var(--u));
+      height: calc(36 * var(--u));
       border-radius: 50%;
       background-color: var(--success-green);
       color: #FFFFFF;
@@ -1049,30 +1068,58 @@
       flex-shrink: 0;
     }
 
+    /* Новий блок "Тип відстрочки" як на скріншоті */
+    .deferral-type-card {
+      background-color: var(--bg-card-khaki);
+      border-radius: calc(24 * var(--u));
+      padding: calc(22 * var(--u)) calc(26 * var(--u));
+      margin-bottom: calc(18 * var(--u));
+    }
+
+    .deferral-type-label {
+      font-size: calc(24 * var(--u));
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: calc(8 * var(--u));
+    }
+
+    .deferral-type-value {
+      font-size: var(--fs-body);
+      font-weight: 400;
+      line-height: 1.32;
+      color: var(--text-main);
+    }
+
+    #custom-blocks-container {
+      display: flex;
+      flex-direction: column;
+    }
+
     #screen-menu {
-      padding: calc(var(--safe-top) + 10px) 22px 14px;
+      padding: calc(var(--safe-top) + calc(18 * var(--u))) var(--side-pad) calc(24 * var(--u));
       overflow-y: auto;
     }
 
     .page-title {
-      font-size: 28px;
+      font-size: var(--fs-title);
       font-weight: 400;
       color: var(--text-main);
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
     .app-version {
-      font-size: 13px;
+      font-size: calc(24 * var(--u));
       font-weight: 300;
       color: var(--text-muted);
-      margin-top: 3px;
-      margin-bottom: 18px;
+      margin-top: calc(6 * var(--u));
+      margin-bottom: calc(32 * var(--u));
     }
 
     .menu-card {
       background-color: #FFFFFF;
-      border-radius: 16px;
-      margin-bottom: 12px;
+      border-radius: calc(28 * var(--u));
+      margin-bottom: calc(22 * var(--u));
       overflow: hidden;
     }
 
@@ -1084,7 +1131,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 16px 18px;
+      padding: calc(28 * var(--u)) calc(32 * var(--u));
       cursor: pointer;
       position: relative;
       transition: background-color 0.15s ease;
@@ -1093,8 +1140,8 @@
     .menu-row:not(:last-child)::after {
       content: '';
       position: absolute;
-      left: 54px;
-      right: 18px;
+      left: calc(96 * var(--u));
+      right: calc(32 * var(--u));
       bottom: 0;
       height: 1px;
       background-color: #ECEAE2;
@@ -1107,38 +1154,38 @@
     .menu-row-left {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 14px;
+      gap: calc(24 * var(--u));
+      font-size: calc(27 * var(--u));
       font-weight: 400;
       color: var(--text-main);
     }
 
     .logout-btn {
       display: block;
-      margin: 16px auto 14px;
+      margin: calc(28 * var(--u)) auto calc(24 * var(--u));
       background-color: #2B2A25;
       color: #FFFFFF;
       border: none;
       border-radius: 999px;
-      padding: 13px 38px;
-      font-size: 16px;
+      padding: calc(24 * var(--u)) calc(68 * var(--u));
+      font-size: var(--fs-body);
       font-weight: 400;
       cursor: pointer;
     }
 
     .privacy-link {
       text-align: center;
-      font-size: 12px;
+      font-size: calc(22 * var(--u));
       font-weight: 300;
       color: #3D3B34;
       text-decoration: underline;
       line-height: 1.38;
       cursor: pointer;
-      padding-bottom: 8px;
+      padding-bottom: calc(14 * var(--u));
     }
 
     #screen-vacancies {
-      padding: calc(var(--safe-top) + 10px) 22px 10px;
+      padding: calc(var(--safe-top) + calc(18 * var(--u))) var(--side-pad) calc(18 * var(--u));
       justify-content: space-between;
     }
 
@@ -1146,7 +1193,7 @@
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding-bottom: 10px;
+      padding-bottom: calc(18 * var(--u));
       scrollbar-width: none;
     }
 
@@ -1157,30 +1204,31 @@
     .vac-top-icon {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 8px;
+      margin-bottom: calc(14 * var(--u));
     }
 
     .vac-content h1 {
-      font-size: 28px;
+      font-size: var(--fs-title);
       font-weight: 400;
       color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: calc(26 * var(--u));
       letter-spacing: -0.02em;
+      line-height: 1.15;
     }
 
     .vac-content p {
-      font-size: 15px;
+      font-size: var(--fs-body);
       font-weight: 300;
       line-height: 1.4;
       color: var(--text-main);
-      margin-bottom: 14px;
+      margin-bottom: calc(26 * var(--u));
     }
 
     .vac-bottom {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-top: 8px;
+      gap: calc(24 * var(--u));
+      padding-top: calc(14 * var(--u));
       flex-shrink: 0;
       background-color: var(--bg-khaki);
     }
@@ -1189,18 +1237,18 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      font-size: 14px;
+      gap: calc(20 * var(--u));
+      font-size: calc(26 * var(--u));
       font-weight: 400;
       color: var(--text-main);
       cursor: pointer;
     }
 
     .custom-checkbox {
-      width: 20px;
-      height: 20px;
+      width: calc(36 * var(--u));
+      height: calc(36 * var(--u));
       border: 1.6px solid var(--text-main);
-      border-radius: 3px;
+      border-radius: calc(6 * var(--u));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1210,7 +1258,7 @@
 
     .custom-checkbox.checked::after {
       content: '✓';
-      font-size: 14px;
+      font-size: calc(24 * var(--u));
       font-weight: 400;
     }
 
@@ -1221,8 +1269,8 @@
       color: var(--text-main);
       border: none;
       border-radius: 999px;
-      padding: 15px;
-      font-size: 16px;
+      padding: calc(28 * var(--u));
+      font-size: var(--fs-body);
       font-weight: 400;
       cursor: pointer;
       transition: transform 0.14s ease;
@@ -1233,21 +1281,21 @@
     }
 
     #screen-services {
-      padding: calc(var(--safe-top) + 10px) 22px 14px;
+      padding: calc(var(--safe-top) + calc(18 * var(--u))) var(--side-pad) calc(24 * var(--u));
       overflow-y: auto;
     }
 
     #screen-services .page-title {
-      margin-bottom: 14px;
+      margin-bottom: calc(24 * var(--u));
     }
 
     .service-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 17px 0;
+      padding: calc(30 * var(--u)) 0;
       border-bottom: 1px solid var(--divider-khaki);
-      font-size: 16px;
+      font-size: var(--fs-body);
       font-weight: 400;
       color: var(--text-main);
       cursor: pointer;
@@ -1262,7 +1310,6 @@
       border-bottom: none;
     }
 
-    /* Суцільний білий фон внизу перекриває нижню зону та системну навігацію */
     .bottom-tabs {
       width: 100%;
       flex-shrink: 0;
@@ -1271,7 +1318,7 @@
       display: none;
       grid-template-columns: repeat(4, 1fr);
       align-items: center;
-      padding: 10px 4px calc(12px + var(--safe-bottom));
+      padding: calc(18 * var(--u)) calc(8 * var(--u)) calc(calc(22 * var(--u)) + var(--safe-bottom));
       margin: 0;
       z-index: 60;
       border: none;
@@ -1292,15 +1339,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: calc(9 * var(--u));
       background: none;
       border: none;
       color: #6E6B60;
-      font-size: 11px;
+      font-size: var(--fs-nav);
       line-height: 1.15;
       font-weight: 400;
       cursor: pointer;
-      padding: 2px 0;
+      padding: calc(4 * var(--u)) 0;
       transition: color 0.16s ease, transform 0.12s ease;
     }
 
@@ -1309,8 +1356,8 @@
     }
 
     .tab-btn svg {
-      width: 22px;
-      height: 22px;
+      width: calc(40 * var(--u));
+      height: calc(40 * var(--u));
       flex-shrink: 0;
       color: #6E6B60;
       transition: color 0.16s ease, transform 0.16s ease;
@@ -1325,12 +1372,12 @@
     }
 
     .tab-btn.active {
-      color: #181815;
+      color: #000000;
       font-weight: 500;
     }
 
     .tab-btn.active svg {
-      color: #181815;
+      color: #000000;
       transform: scale(1.03);
     }
 
@@ -1370,7 +1417,7 @@
 
     .lt-btn-caption {
       background: #FFFFFF;
-      color: #181815;
+      color: #000000;
     }
 
     .lt-btn-reset {
@@ -1379,8 +1426,8 @@
     }
 
     .lt-btn-done {
-      background: #F38A00;
-      color: #181815;
+      background: #FC890A;
+      color: #000000;
     }
 
     .caption-popup {
@@ -1504,7 +1551,7 @@
       width: 48px;
       height: 62px;
       border-radius: 6px;
-      background: #DDD8C4;
+      background: #E1DECB;
       overflow: hidden;
       flex-shrink: 0;
       display: flex;
@@ -1549,7 +1596,7 @@
       align-items: center;
       justify-content: space-between;
       background: #FFF6E8;
-      border: 1px solid #F38A00;
+      border: 1px solid #FC890A;
       padding: 10px 12px;
       border-radius: 10px;
       font-size: 12px;
@@ -1577,7 +1624,7 @@
 
     .scale-control-box input[type="range"] {
       width: 100%;
-      accent-color: #F38A00;
+      accent-color: #FC890A;
     }
 
     .font-select {
@@ -1622,6 +1669,65 @@
       color: var(--text-main);
       background: #FFFFFF;
       user-select: text;
+    }
+
+    .custom-blocks-manager {
+      background: #F7F5EE;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .custom-block-item {
+      background: #FFFFFF;
+      border: 1px solid #E2DDD0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .custom-block-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-block-item-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .custom-block-item-val {
+      font-size: 12px;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .btn-del-block {
+      background: #C93B1B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .btn-add-block {
+      background: #2B2A25;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      align-self: flex-start;
     }
 
     .field-group {
@@ -1775,7 +1881,7 @@
         <button class="num-btn transparent" data-ui-id="pin-btn-del" data-ui-name="Кнопка стерти" onclick="deleteDigit()" aria-label="Стерти">
           <svg width="34" height="24" viewBox="0 0 32 22" fill="none">
             <path d="M10 1H29C30.1 1 31 1.9 31 3V19C31 20.1 30.1 21 29 21H10L2 11L10 1Z" fill="#FFFFFF"/>
-            <path d="M16 7.5L23 14.5M23 7.5L16 14.5" stroke="#181815" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 7.5L23 14.5M23 7.5L16 14.5" stroke="#000000" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
@@ -1790,7 +1896,7 @@
       <div class="top-action-row" data-ui-id="top-header-loading" data-ui-name="Верхній колонтитул (Завантаження)">
         <button class="notif-pill" data-ui-id="notif-btn-loading" data-ui-name="Кнопка Сповіщення" onclick="showToast('Нових сповіщень немає')">
           <span>Сповіщення</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#181815">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#000000">
             <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
           </svg>
         </button>
@@ -1799,7 +1905,7 @@
       <div class="card-wrapper">
         <div class="loading-card" data-ui-id="loading-card" data-ui-name="Картка завантаження" onclick="goToScreen('id')">
           <svg width="46" height="52" viewBox="0 0 60 68" fill="none">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M5 4H55V31C55 49 30 64 30 64C30 64 5 49 5 31V4ZM14 14L20.5 20.5V40H26.5V19.5L30 12.5L33.5 19.5V40H39.5V20.5L46 14V46H33.5V49L30 55L26.5 49V46H14V14Z" fill="#181815"/>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M5 4H55V31C55 49 30 64 30 64C30 64 5 49 5 31V4ZM14 14L20.5 20.5V40H26.5V19.5L30 12.5L33.5 19.5V40H39.5V20.5L46 14V46H33.5V49L30 55L26.5 49V46H14V14Z" fill="#000000"/>
           </svg>
           <h2>Отримуємо<br>інформацію з<br>реєстру</h2>
           <p>Поки ми шукаємо дані,<br>перегляньте вакансії в Силах<br>оборони</p>
@@ -1812,7 +1918,7 @@
       <div class="top-action-row" data-ui-id="top-header-id" data-ui-name="Верхній колонтитул (Резерв ID)">
         <button class="notif-pill" data-ui-id="notif-btn-id" data-ui-name="Кнопка Сповіщення" onclick="showToast('Нових сповіщень немає')">
           <span>Сповіщення</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#181815">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#000000">
             <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
           </svg>
         </button>
@@ -1828,7 +1934,7 @@
                 <div class="id-header-row" data-ui-id="id-header" data-ui-name="Шапка Резерв ID">
                   <h2>Резерв ID</h2>
                   <svg width="36" height="40" viewBox="0 0 60 68" fill="none">
-                    <path fill-rule="evenodd" clip-rule="evenodd" d="M5 4H55V31C55 49 30 64 30 64C30 64 5 49 5 31V4ZM14 14L20.5 20.5V40H26.5V19.5L30 12.5L33.5 19.5V40H39.5V20.5L46 14V46H33.5V49L30 55L26.5 49V46H14V14Z" fill="#181815"/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M5 4H55V31C55 49 30 64 30 64C30 64 5 49 5 31V4ZM14 14L20.5 20.5V40H26.5V19.5L30 12.5L33.5 19.5V40H39.5V20.5L46 14V46H33.5V49L30 55L26.5 49V46H14V14Z" fill="#000000"/>
                   </svg>
                 </div>
 
@@ -1838,7 +1944,7 @@
                   <div class="id-meta-col" data-ui-id="id-meta" data-ui-name="Дата та відстрочка">
                     <div class="meta-group">
                       <span>Дата народження:</span>
-                      <strong data-bind="dob">22.03.1999</strong>
+                      <strong data-bind="dob">14.07.1995</strong>
                     </div>
                     <div class="meta-group" id="deferral-block">
                       <span>Відстрочка до:</span>
@@ -1850,7 +1956,7 @@
 
               <div id="ticker-strip" class="ticker-strip" data-ui-id="id-ticker" data-ui-name="Біжуча стрічка">
                 <div class="ticker-content" id="ticker-text">
-                  Документ оновлено о 13:58 | 28.08.2026 • Документ оновлено о 13:58 | 28.08.2026 • Документ оновлено о 13:58 | 28.08.2026 •&nbsp;
+                  Документ оновлено о 12:00 | 01.01.2026 • Документ оновлено о 12:00 | 01.01.2026 • Документ оновлено о 12:00 | 01.01.2026 •&nbsp;
                 </div>
               </div>
 
@@ -1859,7 +1965,7 @@
                 <div class="id-full-name" data-ui-id="id-name" data-ui-name="ПІБ" data-bind="fullName">Філоненко<br>Ігор<br>Миколайович</div>
 
                 <button class="fab-plus" data-ui-id="id-fab-plus" data-ui-name="Помаранчева кнопка +" onclick="event.stopPropagation(); handleFabClick()" aria-label="Дії з документом">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round">
                     <line x1="12" y1="5" x2="12" y2="19"/>
                     <line x1="5" y1="12" x2="19" y2="12"/>
                   </svg>
@@ -1868,7 +1974,7 @@
             </div>
 
             <div class="id-card-back">
-              <div id="qr-valid-title" class="qr-valid-title" data-ui-id="qr-title" data-ui-name="Термін дії QR" data-bind="qrTitle">QR-код дійсний до 26 листопада 2027</div>
+              <div id="qr-valid-title" class="qr-valid-title" data-ui-id="qr-title" data-ui-name="Термін дії QR" data-bind="qrTitle">QR-код дійсний до 01 січня 2028</div>
               <div id="qr-code-container" class="qr-box" data-ui-id="qr-box" data-ui-name="QR-код"></div>
               <div class="qr-note-box" data-ui-id="qr-note" data-ui-name="Примітка QR">
                 <span class="qr-note-icon">i</span>
@@ -1886,7 +1992,7 @@
 
         <div class="sheet-actions-column">
           <div class="sheet-item" onclick="toggleSheet(false); goToScreen('full-info')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <circle cx="12" cy="12" r="9.5"/>
               <path d="M12 11v5M12 8h.01" stroke-linecap="round"/>
             </svg>
@@ -1894,7 +2000,7 @@
           </div>
 
           <div class="sheet-item" onclick="toggleSheet(false); showToast('PDF файл сформовано')">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
               <polyline points="14 2 14 8 20 8"/>
               <line x1="8" y1="13" x2="16" y2="13"/>
@@ -1904,7 +2010,7 @@
           </div>
 
           <div class="sheet-item" onclick="toggleSheet(false); startDocumentUpdate()">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
               <path d="M3 3v5h5"/>
               <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
@@ -1933,20 +2039,26 @@
             <div class="id-meta-col" data-ui-id="full-meta" data-ui-name="Дата та РНОКПП">
               <div class="meta-group">
                 <span>Дата народження:</span>
-                <strong data-bind="dob">22.03.1999</strong>
+                <strong data-bind="dob">14.07.1995</strong>
               </div>
               <div class="meta-group">
                 <span>РНОКПП:</span>
-                <strong data-bind="rnokpp">3624010596</strong>
+                <strong data-bind="rnokpp">0000000000</strong>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Новий блок "Тип відстрочки" як на скріншоті -->
+        <div id="deferral-type-block" class="deferral-type-card" data-ui-id="full-deferral-type" data-ui-name="Блок Тип відстрочки">
+          <div class="deferral-type-label">Тип відстрочки:</div>
+          <div class="deferral-type-value" data-bind="deferralType">п.1 ч.3 ст.23</div>
+        </div>
+
         <div class="info-card" data-ui-id="full-card-2" data-ui-name="Картка ТЦК та ВОС">
           <div class="info-field-block">
             <div class="info-label">ТЦК та СП:</div>
-            <div class="info-value" data-bind="tck">1 відділ Харківського РТЦК та СП (Дергачі)</div>
+            <div class="info-value" data-bind="tck">Вигаданий ТЦК №000 (Тестовий район)</div>
           </div>
 
           <div class="info-divider"></div>
@@ -1958,11 +2070,11 @@
 
           <div class="info-kv-row">
             <span class="info-label">ВОС:</span>
-            <span class="info-value" data-bind="vos">999097</span>
+            <span class="info-value" data-bind="vos">000000</span>
           </div>
 
           <div class="info-paragraph" data-bind="vosDesc">
-            Потребує проходження базової загальновійськової підготовки,Солдат резерву
+            Потребує проходження базової загальновійськової підготовки, Солдат резерву
           </div>
 
           <div class="info-field-block">
@@ -1972,19 +2084,19 @@
 
           <div class="info-field-block">
             <div class="info-label">Номер в реєстрі Оберіг:</div>
-            <div class="info-value" data-bind="oberig">180220235594604900049</div>
+            <div class="info-value" data-bind="oberig">000000000000000000000</div>
           </div>
         </div>
 
         <div class="info-card" data-ui-id="full-card-3" data-ui-name="Картка контактів">
           <div class="info-field-block">
             <div class="info-label">Телефон:</div>
-            <div class="info-value" data-bind="phone">+380 98 780 9397</div>
+            <div class="info-value" data-bind="phone">+380 00 000 0000</div>
           </div>
 
           <div class="info-field-block">
             <div class="info-label">Адреса проживання:</div>
-            <div class="info-value" data-bind="address">Україна, Харківська, Мала Данилівка, Академічна, б. 4, кв. 183</div>
+            <div class="info-value" data-bind="address">Україна, Тестова область, Тестова вул., буд. 1, кв. 1</div>
           </div>
         </div>
 
@@ -2000,9 +2112,11 @@
 
           <div class="info-kv-row" style="margin-bottom: 0;">
             <span class="info-label" style="line-height: 1.3;">Дата останнього<br>уточнення даних:</span>
-            <span class="info-value" data-bind="verifiedDate">20.05.2024</span>
+            <span class="info-value" data-bind="verifiedDate">01.01.2025</span>
           </div>
         </div>
+
+        <div id="custom-blocks-container"></div>
       </div>
     </section>
 
@@ -2014,14 +2128,14 @@
       <div class="menu-card" id="menu-card-install" data-ui-id="menu-card-install" data-ui-name="Картка встановлення додатка" hidden>
         <div class="menu-row" onclick="installApp()">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3v12"/>
               <polyline points="7 10 12 15 17 10"/>
               <path d="M5 20h14"/>
             </svg>
             <span>Встановити застосунок</span>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
@@ -2030,25 +2144,25 @@
       <div class="menu-card" data-ui-id="menu-card-1" data-ui-name="Картка сесій">
         <div class="menu-row" onclick="showToast('Активні сесії: 1 пристрій')">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <rect x="6" y="3" width="12" height="18" rx="2.5"/>
             </svg>
             <span>Активні сесії</span>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
 
         <div class="menu-row" onclick="showToast('Налаштування застосунку')">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <circle cx="12" cy="12" r="3"/>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
             <span>Налаштування</span>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
@@ -2057,36 +2171,36 @@
       <div class="menu-card" data-ui-id="menu-card-2" data-ui-name="Картка підтримки">
         <div class="menu-row" onclick="showToast('Питання та відповіді')">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <circle cx="11" cy="11" r="7.5"/>
               <path d="M9.2 9.2a2 2 0 0 1 3.7.7c0 1.4-2 1.8-2 3"/>
-              <circle cx="11" cy="15" r="0.6" fill="#181815"/>
+              <circle cx="11" cy="15" r="0.6" fill="#000000"/>
               <path d="M18.5 9.5A8 8 0 0 1 11 19.5"/>
             </svg>
             <span>Питання та відповіді</span>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
 
         <div class="menu-row" onclick="showToast('Чат служби підтримки')">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <rect x="3" y="5" width="18" height="14" rx="2.5"/>
               <path d="M7 9.5c2 2.5 8 2.5 10 0"/>
               <path d="M7 14.5c2-2.5 8-2.5 10 0"/>
             </svg>
             <span>Служба підтримки</span>
           </div>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
 
         <div class="menu-row" onclick="handleCopyDeviceClick()">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8">
               <rect x="4" y="4" width="10" height="10" rx="2"/>
               <path d="M10 17v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/>
             </svg>
@@ -2098,9 +2212,9 @@
       <div class="menu-card" data-ui-id="menu-card-3" data-ui-name="Картка QR">
         <div class="menu-row" onclick="showToast('Камера для сканування QR')">
           <div class="menu-row-left">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.8" stroke-linecap="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.8" stroke-linecap="round">
               <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
-              <text x="6.5" y="14.5" font-size="7" font-weight="700" fill="#181815" stroke="none">QR</text>
+              <text x="6.5" y="14.5" font-size="7" font-weight="700" fill="#000000" stroke="none">QR</text>
             </svg>
             <span>Сканувати документ</span>
           </div>
@@ -2118,10 +2232,10 @@
     <section id="screen-vacancies" class="screen">
       <div class="vac-scroll-area">
         <div class="vac-top-icon" data-ui-id="vac-top-icon" data-ui-name="Іконка довідки Вакансії">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="1.7" style="cursor:pointer" onclick="showToast('Інформація про сервіс вакансій')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="1.7" style="cursor:pointer" onclick="showToast('Інформація про сервіс вакансій')">
             <circle cx="12" cy="12" r="9.5"/>
             <path d="M9.5 9.5a2.5 2.5 0 0 1 4.8.9c0 1.6-2.3 2.1-2.3 3.4" stroke-linecap="round"/>
-            <circle cx="12" cy="17" r="0.8" fill="#181815" stroke="none"/>
+            <circle cx="12" cy="17" r="0.8" fill="#000000" stroke="none"/>
           </svg>
         </div>
 
@@ -2154,37 +2268,37 @@
 
       <div class="service-item" data-ui-id="srv-1" data-ui-name="Виправити дані онлайн" onclick="showToast('Виправити дані онлайн')">
         <span>Виправити дані онлайн</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="service-item" data-ui-id="srv-2" data-ui-name="Запит на відстрочку" onclick="showToast('Запит на відстрочку')">
         <span>Запит на відстрочку</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="service-item" data-ui-id="srv-3" data-ui-name="Направлення на ВЛК" onclick="showToast('Направлення на ВЛК')">
         <span>Направлення на ВЛК</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="service-item" data-ui-id="srv-4" data-ui-name="Розширені дані з реєстру" onclick="showToast('Розширені дані з реєстру')">
         <span>Розширені дані з реєстру</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="service-item" data-ui-id="srv-5" data-ui-name="Стати на облік" onclick="showToast('Стати на облік')">
         <span>Стати на облік</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="service-item" data-ui-id="srv-6" data-ui-name="Уточнити контактні дані" onclick="showToast('Уточнити контактні дані')">
         <span>Уточнити контактні дані</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="service-item" data-ui-id="srv-7" data-ui-name="Штрафи" onclick="showToast('Штрафи')">
         <span>Штрафи</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181815" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
     </section>
 
@@ -2248,7 +2362,7 @@
     <div id="editor-modal" class="editor-modal">
       <div class="editor-box">
         <div class="editor-header">
-          <h3>Редактор даних, QR, шрифту та макету</h3>
+          <h3>Редактор даних, блоків, QR та макету</h3>
           <button class="editor-close" onclick="closeEditor()">✕</button>
         </div>
 
@@ -2319,12 +2433,27 @@
 
           <div class="inline-edit-toggle" onclick="startLayoutEditMode()">
             <span>Редагування ширини, висоти та позиції елементів</span>
-            <span style="background: #F38A00; color: #181815; padding: 4px 10px; border-radius: 999px; font-size: 11px;">Увімкнути</span>
+            <span style="background: #FC890A; color: #000000; padding: 4px 10px; border-radius: 999px; font-size: 11px;">Увімкнути</span>
           </div>
 
           <div class="inline-edit-toggle" onclick="toggleInlineEdit()">
             <span>Редагувати будь-який текст кліком по екрану</span>
             <input type="checkbox" id="inline-edit-checkbox" style="pointer-events: none; width: 16px; height: 16px;">
+          </div>
+
+          <!-- Створення та видалення власних блоків -->
+          <div class="editor-section-title">Власні блоки інформації (створення та видалення)</div>
+          <div class="custom-blocks-manager">
+            <div id="custom-blocks-list"></div>
+            <div class="field-group">
+              <label>Назва нового блоку (заголовок)</label>
+              <input type="text" id="new-block-title" placeholder="Наприклад: Підстава / Примітка">
+            </div>
+            <div class="field-group">
+              <label>Текст нового блоку (значення)</label>
+              <input type="text" id="new-block-value" placeholder="Наприклад: Дані актуальні">
+            </div>
+            <button type="button" class="btn-add-block" onclick="addCustomBlock()">+ Створити блок</button>
           </div>
 
           <div class="editor-section-title">Колонтитули всіх елементів</div>
@@ -2348,6 +2477,11 @@
           <div class="field-group">
             <label>Відстрочка до (залиште порожнім, щоб приховати)</label>
             <textarea id="inp-deferral" rows="2"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Тип відстрочки (залиште порожнім, щоб приховати блок)</label>
+            <input type="text" id="inp-deferralType">
           </div>
 
           <div class="field-group">
@@ -2473,21 +2607,22 @@
       topAlert: '',
       fullName: 'Філоненко\nІгор\nМиколайович',
       role: 'Військовозобов’язаний',
-      dob: '22.03.1999',
+      dob: '14.07.1995',
       deferral: 'завершення\nмобілізації',
-      ticker: 'Документ оновлено о 13:58 | 28.08.2026',
-      rnokpp: '3624010596',
-      tck: '1 відділ Харківського РТЦК та СП (Дергачі)',
+      deferralType: 'п.1 ч.3 ст.23',
+      ticker: 'Документ оновлено о 12:00 | 01.01.2026',
+      rnokpp: '0000000000',
+      tck: 'Вигаданий ТЦК №000 (Тестовий район)',
       rank: 'Солдат',
-      vos: '999097',
-      vosDesc: 'Потребує проходження базової загальновійськової підготовки,Солдат резерву',
+      vos: '000000',
+      vosDesc: 'Потребує проходження базової загальновійськової підготовки, Солдат резерву',
       category: "Військовозобов'язаний",
-      oberig: '180220235594604900049',
-      phone: '+380 98 780 9397',
-      address: 'Україна, Харківська, Мала Данилівка, Академічна, б. 4, кв. 183',
+      oberig: '000000000000000000000',
+      phone: '+380 00 000 0000',
+      address: 'Україна, Тестова область, Тестова вул., буд. 1, кв. 1',
       verifiedStatus: 'Дані уточнено вчасно',
-      verifiedDate: '20.05.2024',
-      qrTitle: 'QR-код дійсний до 26 листопада 2027',
+      verifiedDate: '01.01.2025',
+      qrTitle: 'QR-код дійсний до 01 січня 2028',
       qrNote: 'Використовуйте QR-код лише за потреби та відповідально ставтеся до його поширення.',
       qrDataUrl: '',
       photoDataUrl: '',
@@ -2495,6 +2630,7 @@
       fontFamily: 'e-Ukraine',
       customFontDataUrl: '',
       globalScale: 100,
+      customBlocks: [],
       customLayouts: {},
       elementCaptions: {}
     };
@@ -2510,7 +2646,7 @@
 
     const TAB_ORDER = ['id', 'services', 'vacancies', 'menu'];
     const CACHE_BUSTER = Date.now();
-    let appData = { ...defaultData, customLayouts: {}, elementCaptions: {} };
+    let appData = { ...defaultData, customBlocks: [], customLayouts: {}, elementCaptions: {} };
     let currentScreen = 'splash';
     let pinBuffer = '';
     let autoTimer = null;
@@ -2624,15 +2760,88 @@
       applyElementCaptions();
     }
 
+    function renderCustomBlocks() {
+      const container = document.getElementById('custom-blocks-container');
+      const list = document.getElementById('custom-blocks-list');
+      if (!Array.isArray(appData.customBlocks)) appData.customBlocks = [];
+
+      if (container) {
+        container.innerHTML = '';
+        appData.customBlocks.forEach((blk) => {
+          const card = document.createElement('div');
+          card.className = 'info-card';
+          card.setAttribute('data-ui-id', `custom-block-${blk.id}`);
+          card.setAttribute('data-ui-name', `Блок: ${blk.title}`);
+          card.innerHTML = `
+            <div class="info-label">${escapeHTML(blk.title)}</div>
+            <div class="info-value">${escapeHTML(blk.value).replace(/\n/g, '<br>')}</div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      if (list) {
+        list.innerHTML = '';
+        appData.customBlocks.forEach((blk) => {
+          const item = document.createElement('div');
+          item.className = 'custom-block-item';
+          item.innerHTML = `
+            <div class="custom-block-item-top">
+              <span class="custom-block-item-title">${escapeHTML(blk.title)}</span>
+              <button type="button" class="btn-del-block" onclick="deleteCustomBlock('${escapeHTML(blk.id)}')">Видалити</button>
+            </div>
+            <div class="custom-block-item-val">${escapeHTML(blk.value)}</div>
+          `;
+          list.appendChild(item);
+        });
+      }
+    }
+
+    function addCustomBlock() {
+      const titleInput = document.getElementById('new-block-title');
+      const valueInput = document.getElementById('new-block-value');
+      const title = (titleInput ? titleInput.value : '').trim();
+      const value = (valueInput ? valueInput.value : '').trim();
+      if (!title || !value) {
+        showToast('Заповніть назву та текст блоку');
+        return;
+      }
+      if (!Array.isArray(appData.customBlocks)) appData.customBlocks = [];
+      appData.customBlocks.push({
+        id: String(Date.now()),
+        title,
+        value
+      });
+      if (titleInput) titleInput.value = '';
+      if (valueInput) valueInput.value = '';
+      renderCustomBlocks();
+      applyCustomLayouts();
+      renderCaptionsListInEditor();
+      persistData();
+      showToast('Блок створено');
+    }
+
+    function deleteCustomBlock(id) {
+      if (!Array.isArray(appData.customBlocks)) return;
+      appData.customBlocks = appData.customBlocks.filter(b => b.id !== id);
+      delete appData.customLayouts[`custom-block-${id}`];
+      if (appData.elementCaptions) delete appData.elementCaptions[`custom-block-${id}`];
+      renderCustomBlocks();
+      applyCustomLayouts();
+      renderCaptionsListInEditor();
+      persistData();
+      showToast('Блок видалено');
+    }
+
     function defaultQrSVG() {
       return `
-        <svg viewBox="0 0 120 120" fill="#181815" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 120 120" fill="#000000" xmlns="http://www.w3.org/2000/svg">
           <rect width="120" height="120" fill="#FFFFFF"/>
-          <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#181815" stroke-width="5"/>
+          <rect x="8" y="8" width="28" height="28" rx="4" fill="none" stroke="#000000" stroke-width="5"/>
           <rect x="16" y="16" width="12" height="12" rx="1.5"/>
-          <rect x="84" y="8" width="28" height="28" rx="4" fill="none" stroke="#181815" stroke-width="5"/>
+          <rect x="84" y="8" width="28" height="28" rx="4" fill="none" stroke="#000000" stroke-width="5"/>
           <rect x="92" y="16" width="12" height="12" rx="1.5"/>
-          <rect x="8" y="84" width="28" height="28" rx="4" fill="none" stroke="#181815" stroke-width="5"/>
+          <rect x="8" y="84" width="28" height="28" rx="4" fill="none" stroke="#000000" stroke-width="5"/>
           <rect x="16" y="92" width="12" height="12" rx="1.5"/>
           <rect x="44" y="12" width="8" height="8"/><rect x="58" y="12" width="8" height="8"/><rect x="44" y="26" width="14" height="8"/>
           <rect x="12" y="44" width="8" height="14"/><rect x="26" y="44" width="8" height="8"/><rect x="44" y="44" width="12" height="12"/><rect x="64" y="44" width="8" height="8"/><rect x="80" y="44" width="12" height="8"/><rect x="98" y="44" width="14" height="14"/>
@@ -2829,6 +3038,7 @@
     function applyDataToUI() {
       updateInstallButtonState();
       applyFontSettings();
+      renderCustomBlocks();
       applyElementCaptions();
 
       document.querySelectorAll('[data-bind]').forEach(el => {
@@ -2837,6 +3047,11 @@
           el.innerHTML = escapeHTML(appData[key]).replace(/\n/g, '<br>');
         }
       });
+
+      const deferralTypeBlock = document.getElementById('deferral-type-block');
+      if (deferralTypeBlock) {
+        deferralTypeBlock.style.display = (appData.deferralType && appData.deferralType.trim()) ? 'block' : 'none';
+      }
 
       const hasAlert = Boolean(appData.topAlert && appData.topAlert.trim());
       const alertBanner = document.getElementById('id-alert-banner');
@@ -2900,6 +3115,7 @@
           appData = {
             ...defaultData,
             ...parsed,
+            customBlocks: Array.isArray(parsed.customBlocks) ? parsed.customBlocks : [],
             customLayouts: parsed.customLayouts || {},
             elementCaptions: parsed.elementCaptions || {}
           };
@@ -2915,6 +3131,7 @@
             appData = {
               ...defaultData,
               ...remoteData,
+              customBlocks: Array.isArray(remoteData.customBlocks) ? remoteData.customBlocks : [],
               customLayouts: remoteData.customLayouts || {},
               elementCaptions: remoteData.elementCaptions || {}
             };
@@ -2961,8 +3178,8 @@
       const isSplash = screenName === 'splash';
       const hasBottomNav = ['loading', 'id', 'services', 'vacancies', 'menu'].includes(screenName);
 
-      const shellBg = isSplash ? '#1E1E1A' : (hasBottomNav ? '#FFFFFF' : '#DDD8C4');
-      const themeColor = isSplash ? '#1E1E1A' : '#DDD8C4';
+      const shellBg = isSplash ? '#1E1E1A' : (hasBottomNav ? '#FFFFFF' : '#E1DECB');
+      const themeColor = isSplash ? '#1E1E1A' : '#E1DECB';
 
       appShell.style.backgroundColor = shellBg;
       document.documentElement.style.backgroundColor = shellBg;
@@ -3310,13 +3527,14 @@
     }
 
     function openEditor() {
-      const skipKeys = ['photoDataUrl', 'splashDataUrl', 'qrDataUrl', 'customLayouts', 'elementCaptions', 'globalScale', 'fontFamily', 'customFontDataUrl'];
+      const skipKeys = ['photoDataUrl', 'splashDataUrl', 'qrDataUrl', 'customBlocks', 'customLayouts', 'elementCaptions', 'globalScale', 'fontFamily', 'customFontDataUrl'];
       Object.keys(defaultData).forEach(key => {
         if (skipKeys.includes(key)) return;
         const input = document.getElementById('inp-' + key);
         if (input) input.value = appData[key];
       });
 
+      renderCustomBlocks();
       renderCaptionsListInEditor();
       const fontSel = document.getElementById('inp-fontFamily');
       if (fontSel) fontSel.value = appData.fontFamily || 'e-Ukraine';
@@ -3372,7 +3590,7 @@
     }
 
     function saveEditorFields() {
-      const skipKeys = ['photoDataUrl', 'splashDataUrl', 'qrDataUrl', 'customLayouts', 'elementCaptions', 'globalScale', 'fontFamily', 'customFontDataUrl'];
+      const skipKeys = ['photoDataUrl', 'splashDataUrl', 'qrDataUrl', 'customBlocks', 'customLayouts', 'elementCaptions', 'globalScale', 'fontFamily', 'customFontDataUrl'];
       Object.keys(defaultData).forEach(key => {
         if (skipKeys.includes(key)) return;
         const input = document.getElementById('inp-' + key);
@@ -3386,7 +3604,7 @@
     }
 
     function resetAppData() {
-      appData = { ...defaultData, customLayouts: {}, elementCaptions: {} };
+      appData = { ...defaultData, customBlocks: [], customLayouts: {}, elementCaptions: {} };
       localStorage.removeItem('rezerv_ui_data_v22');
       applyDataToUI();
       openEditor();
@@ -3402,6 +3620,7 @@
         '.id-header-row h2', '.meta-group span', '.meta-group strong',
         '.id-role-label', '.id-full-name', '.ticker-content',
         '.qr-valid-title', '#qr-note-text',
+        '.deferral-type-label', '.deferral-type-value',
         '.info-card-name', '.info-card-role', '.info-label',
         '.info-value', '.info-paragraph', '.verified-header span:last-child',
         '.page-title', '.app-version', '.menu-row-left span',
